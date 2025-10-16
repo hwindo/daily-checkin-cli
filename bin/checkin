@@ -1,21 +1,22 @@
 #!/usr/bin/env ruby
 
+require_relative '../lib/user'
+
 puts "Ruby Version: #{RUBY_VERSION}"
-puts "Welcom to Daily Checkin! ✌ \n\n"
+puts "Welcome to Daily Checkin! ✌ \n\n"
 
 print "What's your name? "
 name = gets.chomp
 
+user = User.new(name)
+puts "Nice to meet you #{user.name}!"
+
+
 print 'How are you feeling today? (1-5 bigger = better):'
 mood = gets.chomp.to_i
+user.add_mood!(mood)
+user.mood_response
 
-puts "Nice to meet you #{name}!"
-puts "Mood level: #{mood}/5"
+puts "Mood level: #{user.mood}/5"
 
-if mood >= 4
-  puts "Great to hear that you're feeling good! Keep up the positive vibes! 😊"
-elsif mood >= 2
-  puts "Thanks for sharing. Remember, it's okay to have ups and downs. Take care of yourself! 🌈"
-else
-  puts "I'm sorry to hear that you're not feeling well. If you need someone to talk to, don't hesitate to reach out. We're here for you! 💙"
-end
+
