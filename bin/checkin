@@ -1,6 +1,8 @@
 #!/usr/bin/env ruby
 
 require_relative '../lib/user'
+require 'date'
+require 'fileutils'
 
 puts "Ruby Version: #{RUBY_VERSION}"
 puts "Welcome to Daily Checkin! ✌ \n\n"
@@ -19,4 +21,16 @@ user.mood_response
 
 puts "Mood level: #{user.mood}/5"
 
+# Save to file
+DATA_DIR = File.expand_path('../../data', __FILE__)
+FileUtils.mkdir_p(DATA_DIR) unless Dir.exist?(DATA_DIR)
+today = Date.today
+filename = File.join(DATA_DIR, "#{user.name}-#{today}.txt")
 
+File.open(filename, 'w') do |file|
+  file.puts "Date: #{today}"
+  file.puts "Name: #{user.name}"
+  file.puts "Mood: #{user.mood}/5"
+end
+
+puts "Checkin saved to #{filename}"
